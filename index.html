@@ -1,0 +1,271 @@
+﻿<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Usaha & Energi Kinetik — Praktikum Virtual</title>
+  <style>
+    :root{--bg:#0f172a;--card:#0b1220;--accent:#06b6d4;--muted:#94a3b8;--glass:rgba(255,255,255,0.04)}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial; margin:0;background:linear-gradient(180deg,#071023 0%, #07172b 100%);color:#e6eef6}
+    .container{max-width:980px;margin:32px auto;padding:24px}
+    header{display:flex;align-items:center;gap:16px}
+    h1{font-size:20px;margin:0}
+    .card{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 8px 24px rgba(2,6,23,0.6);margin-top:18px}
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:18px}
+    .section-title{color:var(--accent);font-weight:600;margin-bottom:8px}
+    p{color:var(--muted);line-height:1.6}
+    .controls{display:flex;flex-direction:column;gap:12px}
+    label{font-size:13px;color:#bfeaf6}
+    input[type=range]{width:100%}
+    .stat{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--glass);border-radius:8px}
+    .big{font-size:22px;font-weight:700}
+    .formula{background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:12px;border-radius:10px;font-family:monospace;display:flex;align-items:center;gap:12px}
+    .formula .highlight{color:var(--accent);font-weight:700}
+    /* car animation area */
+    .track{height:140px;background:linear-gradient(180deg,#062033,#041426);border-radius:10px;position:relative;overflow:hidden;padding:14px}
+    .road{position:absolute;left:0;right:0;bottom:18px;height:40px;background:linear-gradient(90deg,#111827,#0b1220);border-top:2px solid rgba(255,255,255,0.02)}
+    .car{position:absolute;bottom:52px;left:12px;width:120px;transform-origin:center}
+    /* simple SVG car styles */
+    svg{filter:drop-shadow(0 6px 14px rgba(2,6,23,0.6))}
+    .btns{display:flex;gap:8px}
+    button{background:var(--accent);border:none;color:#042027;padding:8px 12px;border-radius:8px;font-weight:700;cursor:pointer}
+    .worksheet{background:linear-gradient(180deg,#071028, #051428);padding:14px;border-radius:10px}
+    table{width:100%;border-collapse:collapse;color:#cfeefb;margin-top:6px}
+    th,td{padding:8px;border:1px solid rgba(255,255,255,0.04);text-align:left}
+    footer{margin-top:16px;color:var(--muted);font-size:13px}
+    @media (max-width:900px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div style="width:56px;height:56px;border-radius:12px;background:linear-gradient(180deg,#062433,#073b4a);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent)">FIS</div>
+      <div>
+        <h1>Usaha (Work) & Energi Kinetik — Ringkasan + Praktikum Virtual</h1>
+        <div style="font-size:13px;color:var(--muted);margin-top:6px">Halaman pembelajaran interaktif: ringkasan materi, lembar kegiatan, dan animasi mobil untuk memvisualisasikan energi kinetik.</div>
+      </div>
+    </header>
+
+    <div class="card grid">
+      <div>
+        <section>
+          <div class="section-title">Ringkasan Materi — Usaha (W)</div>
+          <p><strong>Definisi:</strong> Usaha (W) adalah besaran yang menyatakan energi yang dipindahkan oleh gaya saat benda berpindah. Secara matematis:
+          <div class="formula" style="margin-top:8px">W = <span class="highlight">F</span> · <span class="highlight">s</span> · cos(&theta;)  <span style="margin-left:12px;font-size:13px;color:var(--muted)"> (Satuan: joule, J)</span></div>
+          </p>
+          <p><strong>Energi Kinetik (Ek):</strong> energi yang dimiliki benda karena geraknya. Rumus:
+          <div class="formula" style="margin-top:8px">E<sub>k</sub> = ½ m v<sup>2</sup>  <span style="margin-left:12px;font-size:13px;color:var(--muted)">m = massa (kg), v = kecepatan (m/s)</span></div>
+          </p>
+          <p><strong>Hubungan Usaha & Energi Kinetik:</strong> Jika suatu gaya menyebabkan perubahan kecepatan benda dari v<sub>0</sub> ke v<sub>1</sub>, usaha total yang dilakukan pada benda sama dengan perubahan energi kinetik (Teorema Usaha–Energi):
+          <div class="formula" style="margin-top:8px">W = &Delta;E<sub>k</sub> = ½ m (v<sub>1</sub><sup>2</sup> - v<sub>0</sub><sup>2</sup>)</div>
+          </p>
+
+          <div style="margin-top:12px">
+            <strong>Contoh singkat:</strong> Sebuah mobil bermassa 1000 kg dipercepat dari 0 ke 20 m/s. Energi kinetiknya pada 20 m/s: E<sub>k</sub> = 0.5 × 1000 × 20<sup>2</sup> = 200.000 J (200 kJ). Usaha yang diperlukan untuk mempercepat mobil dari 0 ke 20 m/s sama dengan &Delta;E<sub>k</sub> = 200 kJ.
+          </div>
+        </section>
+
+        <section style="margin-top:18px">
+          <div class="section-title">Praktikum Virtual — Tujuan & Alat</div>
+          <p><strong>Tujuan:</strong> Mengamati hubungan antara massa, kecepatan, dan energi kinetik; menghitung usaha yang diperlukan untuk perubahan kecepatan.</p>
+          <p><strong>Alat/Software:</strong> Browser (halaman ini), sliders untuk mass dan kecepatan, kalkulator sederhana pada halaman.</p>
+        </section>
+
+        <section style="margin-top:18px">
+          <div class="section-title">Lembar Kegiatan Siswa (LKS) — Langkah Praktikum)</div>
+          <div class="worksheet">
+            <ol>
+              <li>Catat identitas: Nama, Kelas, Tanggal.</li>
+              <li>Tentukan nilai awal: massa <em>m</em> (kg), kecepatan awal <em>v<sub>0</sub></em> (m/s), dan kecepatan akhir <em>v<sub>1</sub></em> (m/s). Gunakan slider di samping untuk mengubah nilai.</li>
+              <li>Untuk setiap set nilai, catat energi kinetik awal dan akhir, lalu hitung usaha W = ½ m (v1² - v0²).</li>
+              <li>Ulangi untuk beberapa kombinasi massa dan perubahan kecepatan. Isilah tabel hasil percobaan di bawah.</li>
+              <li>Jawab pertanyaan refleksi pada akhir lembar kegiatan.</li>
+            </ol>
+
+            <table>
+              <thead>
+                <tr><th>Pengamatan</th><th>m (kg)</th><th>v<sub>0</sub> (m/s)</th><th>v<sub>1</sub> (m/s)</th><th>E<sub>k0</sub> (J)</th><th>E<sub>k1</sub> (J)</th><th>W (J)</th></tr>
+              </thead>
+              <tbody id="datatable">
+                <tr><td>Contoh</td><td>1000</td><td>0</td><td>20</td><td>0</td><td>200000</td><td>200000</td></tr>
+              </tbody>
+            </table>
+
+            <div style="margin-top:10px">
+              <strong>Pertanyaan:</strong>
+              <ol>
+                <li>Bagaimana pengaruh massa terhadap energi kinetik jika kecepatan tetap? Jelaskan dengan angka.</li>
+                <li>Bagaimana pengaruh kecepatan terhadap energi kinetik jika massa tetap? Berikan contoh numerik.</li>
+                <li>Jika gaya total bekerja pada mobil sama, apakah perubahan kecepatan lebih besar pada massa yang kecil atau besar? Jelaskan secara singkat.</li>
+                <li>Dalam kehidupan sehari-hari, mengapa rem pada mobil menjadi sangat panas ketika harus menghentikan mobil yang melaju cepat?</li>
+              </ol>
+            </div>
+
+            <div style="margin-top:10px;display:flex;gap:8px;align-items:center">
+              <button id="addRow">Tambahkan ke Tabel</button>
+              <button id="printBtn">Cetak / Simpan PDF</button>
+            </div>
+
+            <div id="notes" style="margin-top:8px;color:#9fd8e2;font-size:13px">Catatan guru: Siswa harus mengumpulkan screenshot tabel hasil dan menjawab pertanyaan refleksi.</div>
+          </div>
+        </section>
+
+      </div>
+
+      <aside>
+        <div class="card">
+          <div class="section-title">Simulasi Mobil — Energi Kinetik</div>
+          <div class="track" id="track">
+            <div class="car" id="car" style="left:12px">
+              <!-- simple car svg -->
+              <svg width="140" height="70" viewBox="0 0 140 70" xmlns="http://www.w3.org/2000/svg">
+                <g>
+                  <rect x="8" y="20" rx="8" ry="8" width="110" height="28" fill="#0ea5a3"></rect>
+                  <rect x="18" y="6" rx="6" ry="6" width="62" height="22" fill="#059b98"></rect>
+                  <circle cx="38" cy="52" r="8" fill="#001219"></circle>
+                  <circle cx="98" cy="52" r="8" fill="#001219"></circle>
+                  <circle cx="38" cy="52" r="4" fill="#9be7e5"></circle>
+                  <circle cx="98" cy="52" r="4" fill="#9be7e5"></circle>
+                </g>
+              </svg>
+            </div>
+            <div class="road"></div>
+          </div>
+
+          <div style="margin-top:12px" class="controls">
+            <label> Massa (m) : <span id="mVal">1000</span> kg</label>
+            <input type="range" id="m" min="50" max="3000" step="10" value="1000">
+
+            <label> Kecepatan awal v0 : <span id="v0Val">0</span> m/s</label>
+            <input type="range" id="v0" min="0" max="40" step="0.5" value="0">
+
+            <label> Kecepatan akhir v1 : <span id="v1Val">20</span> m/s</label>
+            <input type="range" id="v1" min="0" max="40" step="0.5" value="20">
+
+            <div class="stat">
+              <div>
+                <div style="font-size:12px;color:var(--muted)">Energi kinetik awal</div>
+                <div class="big" id="Ek0">0 J</div>
+              </div>
+              <div>
+                <div style="font-size:12px;color:var(--muted)">Energi kinetik akhir</div>
+                <div class="big" id="Ek1">200000 J</div>
+              </div>
+            </div>
+
+            <div class="formula" style="justify-content:space-between">
+              <div>W = ½ m (v1² - v0²)</div>
+              <div style="font-weight:700" id="Wval">200000 J</div>
+            </div>
+
+            <div style="display:flex;gap:8px;margin-top:8px;align-items:center">
+              <div class="btns">
+                <button id="play">Mainkan Animasi</button>
+                <button id="pause">Hentikan</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div style="margin-top:12px" class="card">
+          <div style="font-size:13px;color:var(--muted)">Petunjuk singkat:</div>
+          <ol style="font-size:13px;color:#cfeefb">
+            <li>Atur nilai massa dan kecepatan dengan slider.</li>
+            <li>Tekan <em>Mainkan Animasi</em> untuk melihat mobil bergerak sebanding dengan kecepatan akhir v1.</li>
+            <li>Tambahkan hasil pengamatan ke tabel dan jawab pertanyaan pada LKS.</li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      <div>Direkomendasikan untuk digunakan di browser modern (Chrome/Edge/Firefox). Guru dapat mengedit tugas dan rubrik sesuai kebutuhan.</div>
+    </footer>
+  </div>
+
+  <script>
+    // Utilities
+    const m = document.getElementById('m');
+    const v0 = document.getElementById('v0');
+    const v1 = document.getElementById('v1');
+    const mVal = document.getElementById('mVal');
+    const v0Val = document.getElementById('v0Val');
+    const v1Val = document.getElementById('v1Val');
+    const Ek0 = document.getElementById('Ek0');
+    const Ek1 = document.getElementById('Ek1');
+    const Wval = document.getElementById('Wval');
+    const car = document.getElementById('car');
+    const track = document.getElementById('track');
+
+    function calcEk(mass, v){
+      return 0.5 * mass * v * v;
+    }
+    function fmt(n){
+      if(n>1e6) return (n/1e6).toFixed(2)+ ' MJ';
+      if(n>1e3) return (n/1e3).toFixed(2)+ ' kJ';
+      return Math.round(n) + ' J';
+    }
+
+    function updateAll(){
+      const mass = parseFloat(m.value);
+      const vv0 = parseFloat(v0.value);
+      const vv1 = parseFloat(v1.value);
+      mVal.innerText = mass;
+      v0Val.innerText = vv0;
+      v1Val.innerText = vv1;
+      const e0 = calcEk(mass,vv0);
+      const e1 = calcEk(mass,vv1);
+      const w = e1 - e0;
+      Ek0.innerText = fmt(e0);
+      Ek1.innerText = fmt(e1);
+      Wval.innerText = fmt(w<0?Math.abs(w):w) + (w<0? ' (negatif)': '');
+    }
+
+    [m,v0,v1].forEach(el=>el.addEventListener('input', updateAll));
+    updateAll();
+
+    // Animation control: animate car left to right depending on v1
+    let animId = null;
+    let pos = 12; // px
+    let speedFactor = 0.5; // tuning to visible speed
+    function startAnim(){
+      cancelAnim();
+      const maxTravel = track.clientWidth - 160;
+      const targetV = parseFloat(v1.value);
+      // convert v (m/s) to pixels per frame roughly
+      const pxPerFrame = Math.max(0.5, targetV * speedFactor / 6);
+      function step(){
+        pos += pxPerFrame;
+        if(pos > maxTravel) pos = 12; // loop
+        car.style.left = pos + 'px';
+        animId = requestAnimationFrame(step);
+      }
+      animId = requestAnimationFrame(step);
+    }
+    function cancelAnim(){ if(animId) cancelAnimationFrame(animId); animId = null; }
+
+    document.getElementById('play').addEventListener('click', ()=>{ startAnim(); });
+    document.getElementById('pause').addEventListener('click', ()=>{ cancelAnim(); });
+
+    // Add row to table
+    document.getElementById('addRow').addEventListener('click', ()=>{
+      const mass = parseFloat(m.value);
+      const vv0 = parseFloat(v0.value);
+      const vv1 = parseFloat(v1.value);
+      const e0 = calcEk(mass,vv0);
+      const e1 = calcEk(mass,vv1);
+      const w = e1 - e0;
+      const tbody = document.getElementById('datatable');
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>Percobaan</td><td>${mass}</td><td>${vv0}</td><td>${vv1}</td><td>${Math.round(e0)}</td><td>${Math.round(e1)}</td><td>${Math.round(w)}</td>`;
+      tbody.appendChild(tr);
+    });
+
+    // Print button
+    document.getElementById('printBtn').addEventListener('click', ()=>{
+      window.print();
+    });
+  </script>
+</body>
+</html>
